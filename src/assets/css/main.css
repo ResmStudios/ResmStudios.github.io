@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+    --color-primary: #B7A0B5;
+    --color-secondary: #C9B99A;
+    --color-accent: #B9E62C;
+
+    --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Dark surfaces, text, and hover shades derived from the three brand colors only (OKLCH lightness and chroma adjustments). */
+:root {
+    --ink: oklch(from var(--color-primary) 0.17 0.018 h);
+    --surface: oklch(from var(--color-primary) 0.225 0.022 h);
+    --line: oklch(from var(--color-primary) 0.31 0.028 h);
+    --paper: oklch(from var(--color-secondary) 0.95 0.022 h);
+    --muted: oklch(from var(--color-primary) 0.82 0.024 h);
+    --accent-hover: oklch(from var(--color-accent) 0.90 0.19 h);
+}
+
+@layer base {
+    html {
+        color-scheme: dark;
+        background-color: var(--ink);
+    }
+
+    body {
+        background-color: var(--ink);
+        font-family: var(--font-sans);
+        color: var(--paper);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    a[href],
+    button:not(:disabled),
+    summary,
+    select,
+    label[for],
+    [role="button"]:not([aria-disabled="true"]) {
+        cursor: pointer;
+    }
+
+    :disabled,
+    [aria-disabled="true"] {
+        cursor: not-allowed;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 3px;
+        transition-property: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}

@@ -1,16 +1,10 @@
 ---
+import Layout from "@/layouts/Layout.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>ResmStudios</title>
-	</head>
-	<body>
-		<h1>Welcome to ResmStudios</h1>
-	</body>
-</html>
+<Layout title="ResmStudios">
+	<h1 class="font-display text-4xl font-semibold tracking-tight text-(--paper) sm:text-5xl">
+		ResmStudios
+	</h1>
+	<p class="mt-4 max-w-prose text-base text-(--muted) sm:text-lg">Welcome to ResmStudios.</p>
+</Layout>
