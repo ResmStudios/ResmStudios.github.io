@@ -1,5 +1,40 @@
 ---
 import Layout from "@/layouts/Layout.astro";
+import ProjectCard from "@/components/ProjectCard.astro";
+import type { Project } from "@/types/project";
+
+const sampleProjects: Project[] = [
+	{
+		title: "Sample Minecraft mod",
+		summary:
+			"Placeholder card for a Minecraft mod project. Replace this copy with the real project title and a short summary.",
+		category: "Game mod",
+		tags: ["Java", "Gameplay"],
+		year: "20XX",
+		status: "Sample",
+		coverLabel: "Project image placeholder",
+	},
+	{
+		title: "Sample web tool",
+		summary:
+			"Placeholder card for a browser based tool. Shows how the same card fits software work outside Minecraft.",
+		category: "Web tool",
+		tags: ["TypeScript", "Utility"],
+		year: "20XX",
+		status: "Sample",
+		coverLabel: "Project image placeholder",
+	},
+	{
+		title: "Sample studio project",
+		summary:
+			"Placeholder card for non code work such as writing, design, or art direction. Same fields, different category.",
+		category: "Editorial",
+		tags: ["Writing", "Art direction"],
+		year: "20XX",
+		status: "Sample",
+		coverLabel: "Project image placeholder",
+	},
+];
 ---
 
 <Layout title="Projects | ResmStudios">
@@ -7,6 +42,18 @@ import Layout from "@/layouts/Layout.astro";
 		Projects
 	</h1>
 	<p class="mt-4 max-w-prose text-base text-(--muted) sm:text-lg">
-		The Projects page is still being written. Check back soon.
+		Projects from ResmStudios, from Minecraft mods to software and non-code work. Real projects
+		will be listed here once published; the three cards below are labeled samples that show the
+		card layout.
 	</p>
+
+	<ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+		{
+			sampleProjects.map((project) => (
+				<li>
+					<ProjectCard {...project} />
+				</li>
+			))
+		}
+	</ul>
 </Layout>
